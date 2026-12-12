@@ -1,23 +1,317 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page Title</title>
-  <link rel="stylesheet" href="">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEAK — two games</title>
+<meta name="description" content="PEAK is the shelf of games by TTG. Pick one and it starts right here.">
+<meta name="theme-color" content="#080b0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23080b0f'/%3E%3Cpath d='M1 13 L6 4 L9 8 L11 5 L15 13 Z' fill='%237de2b8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080b0f;
+  --panel: #111820;
+  --line: #1e2a36;
+  --ink: #e8f0f7;
+  --dim: #93a6b8;
+  --mint: #7de2b8;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* cold light from the top, mint haze from the foot */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 45% at 50% -10%, rgba(125, 226, 184, .12), transparent 65%),
+    radial-gradient(80% 55% at 60% 115%, rgba(90, 140, 200, .14), transparent 70%);
+}
+
+.shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+}
+
+/* ---------------- top ---------------- */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .28em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  background: var(--mint);
+  box-shadow: 0 0 12px rgba(125, 226, 184, .8);
+  vertical-align: 1px;
+}
+
+.meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+/* ---------------- hero ---------------- */
+
+.hero { padding: 48px 0 0; }
+
+.eyebrow {
+  margin: 0 0 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: clamp(52px, 12vw, 120px);
+  line-height: .9;
+  letter-spacing: -.045em;
+  color: var(--ink);
+}
+
+.tagline {
+  margin: 24px 0 0;
+  max-width: 30ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--dim);
+}
+
+.tagline b { color: var(--ink); font-weight: 500; }
+
+/* ---------------- shelf ---------------- */
+
+.shelf {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: block;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .14s linear, transform .14s ease-out;
+}
+
+.cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #060a0e;
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.01);
+  transition: transform .5s ease-out, filter .3s linear;
+  filter: saturate(.95);
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 11, 15, 0) 45%, rgba(8, 11, 15, .75) 100%);
+  pointer-events: none;
+}
+
+.card-body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.card-name {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: .06em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.card-genre {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.card-go {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--mint);
+  white-space: nowrap;
+}
+
+.card:hover, .card:focus-visible {
+  border-color: rgba(125, 226, 184, .55);
+  transform: translateY(-2px);
+}
+
+.card:hover .cover img, .card:focus-visible .cover img {
+  transform: scale(1.05);
+  filter: saturate(1.05);
+}
+
+.card:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+
+/* ---------------- foot ---------------- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 56px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #63788c;
+}
+
+.foot a { color: var(--dim); text-decoration: none; }
+.foot a:hover { color: var(--mint); }
+
+@media (min-width: 720px) {
+  .shell { padding: 32px 32px 72px; }
+  .hero { padding: 64px 0 0; }
+  .shelf { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .tagline { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .cover img { transition: none; }
+}
+</style>
 </head>
 <body>
 
-<img src="img_la.jpg" alt="Los Angeles" style="width:100%">
+<main class="shell">
 
-<main>
-  <h1>This is a Heading</h1>
-  <p>This is a paragraph.</p>
-  <p>This is another paragraph.</p>
+  <header class="top">
+    <a class="brand" href="./"><i aria-hidden="true"></i>PEAK</a>
+    <div class="meta">2 games · all free</div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">The shelf</p>
+    <h1 class="title">PEAK</h1>
+    <p class="tagline">Games I made, in one place. <b>Pick one and it starts.</b></p>
+  </section>
+
+  <ul class="shelf">
+    <li>
+      <a class="card" href="quirk/">
+        <span class="cover">
+          <img src="quirk/shots/dive-question.png" alt="A QUIRK question in play over a pixel cave." width="1280" height="800">
+        </span>
+        <span class="card-body">
+          <span>
+            <span class="card-name">QUIRK</span>
+            <span class="card-genre">Daily guessing game</span>
+          </span>
+          <span class="card-go">Play →</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="deadbolt/">
+        <span class="cover">
+          <img src="deadbolt/shots/breach-menu.jpg" alt="The DEADBOLT menu over a concrete atrium at night." width="1280" height="800">
+        </span>
+        <span class="card-body">
+          <span>
+            <span class="card-name">DEADBOLT</span>
+            <span class="card-genre">First-person wave shooter</span>
+          </span>
+          <span class="card-go">Play →</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+
+  <footer class="foot">
+    <span>PEA.K.VU</span>
+    <span>MADE BY TTG</span>
+  </footer>
+
 </main>
-
-<script src=""></script>
 
 </body>
 </html>
-
